@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hacktoberfest 2025 — Beginner’s Guide</title>
+  <meta name="description" content="Complete beginner’s guide to Hacktoberfest 2025. Learn how to participate, find repositories, and claim rewards.">
+  
+  <style>
+    :root {
+      --hf-purple: #6c63ff;
+      --hf-orange: #ff7043;
+      --hf-light: #f9f9f9;
+      --hf-dark: #222;
+      --hf-radius: 14px;
+      --hf-transition: all 0.3s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--hf-light);
+      color: var(--hf-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      transition: var(--hf-transition);
+    }
+
+    body.dark {
+      background: #121212;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: var(--hf-purple);
+      color: #fff;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      animation: fadeIn 1.8s ease;
+    }
+
+    header p {
+      margin-top: .5rem;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    nav a, .nav-btn {
+      background: var(--hf-orange);
+      color: #fff;
+      padding: .6rem 1rem;
+      border-radius: var(--hf-radius);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--hf-transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    nav a:hover, .nav-btn:hover {
+      background: #ff5722;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 2.5rem 1rem;
+      max-width: 900px;
+      margin: auto;
+      transition: var(--hf-transition);
+    }
+
+    section h2 {
+      color: var(--hf-purple);
+      border-bottom: 3px solid var(--hf-orange);
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding-bottom: .3rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: var(--hf-radius);
+      margin: 1rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: var(--hf-transition);
+    }
+
+    body.dark .card {
+      background: #1f1f1f;
+      box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .highlight {
+      background: var(--hf-purple);
+      color: #fff;
+      padding: .2rem .6rem;
+      border-radius: var(--hf-radius);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--hf-dark);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--hf-purple), var(--hf-orange), var(--hf-purple));
+      bottom: 0;
+      left: 0;
+      animation: glow 3s linear infinite;
+    }
+
+    @keyframes glow {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.5); }
+      100% { filter: brightness(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .site {
+      position: relative;
+      display: inline-block;
+      color: var(--hf-orange);
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    .site::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent);
+      animation: shine 2s infinite;
+    }
+
+    @keyframes shine {
+      100% { left: 100%; }
+    }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      background: var(--hf-purple);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: var(--hf-transition);
+      z-index: 999;
+    }
+
+    #back-to-top:hover {
+      background: var(--hf-orange);
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      nav a, .nav-btn { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌟 Hacktoberfest 2025</h1>
+    <p>Your Beginner’s Guide to Rewards, Repositories & Contributions</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#repos">Repositories</a>
+      <a href="#steps">Steps</a>
+      <a href="#tips">Tips</a>
+      <button id="dark-toggle" class="nav-btn" aria-label="Toggle Dark Mode">🌙</button>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>What is Hacktoberfest?</h2>
+    <div class="card">
+      Hacktoberfest is a month-long celebration of open-source contributions in October. Developers across the world collaborate, learn, and earn cool rewards — all while improving the open-source ecosystem.
+    </div>
+  </section>
+
+  <section id="rewards">
+    <h2>🎁 Rewards</h2>
+    <div class="card">✨ Exclusive <span class="highlight">Hacktoberfest Swag</span> (T-shirts, stickers, badges)</div>
+    <div class="card">🌱 Option to plant a tree in your name</div>
+    <div class="card">📝 Official Certificate of Completion</div>
+  </section>
+
+  <section id="repos">
+    <h2>📂 Finding Beginner-Friendly Repositories</h2>
+    <div class="card">Look for tags like <span class="highlight">good first issue</span> or <span class="highlight">Hacktoberfest</span>.</div>
+    <div class="card">Examples: <span class="site">awesome-for-beginners</span>, <span class="site">first-contributions</span>, <span class="site">public-apis</span></div>
+  </section>
+
+  <section id="steps">
+    <h2>🚀 How to Participate</h2>
+    <div class="card">1️⃣ Register at <a href="https://hacktoberfest.com" target="_blank">hacktoberfest.com</a></div>
+    <div class="card">2️⃣ Find a project with <strong>Hacktoberfest</strong> or beginner tags</div>
+    <div class="card">3️⃣ Fork → Clone → Create branch → Commit changes</div>
+    <div class="card">4️⃣ Submit 4 valid Pull Requests (PRs) in October</div>
+    <div class="card">5️⃣ Track progress on your Hacktoberfest dashboard</div>
+  </section>
+
+  <section id="tips">
+    <h2>💡 Tips for Beginners</h2>
+    <div class="card">✔️ Start small — fix typos, update docs, or beginner issues.</div>
+    <div class="card">✔️ Join communities, ask questions, and be consistent.</div>
+    <div class="card">✔️ Focus on <strong>quality</strong> contributions over quantity.</div>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ for Hacktoberfest 2025 | Keep Contributing 🌍</p>
+  </footer>
+
+  <button id="back-to-top" title="Back to top">⬆️</button>
+
+  <script>
+    const toggle = document.getElementById('dark-toggle');
+    const backBtn = document.getElementById('back-to-top');
+
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    window.addEventListener('scroll', () => {
+      backBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+    });
+
+    backBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
